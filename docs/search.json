@@ -1,5 +1,11 @@
 [
   {
+    "title": "CBP — Making roff Easier to Write",
+    "url": "/posts/cbp-making-roff-easier-to-write/",
+    "date": "Dec 22, 2026",
+    "tags": "unix linux roff groff go cbp"
+  },
+  {
     "title": "m65c02: Making the Invisible Visible",
     "url": "/posts/m65c02-making-the-invisible-visible/",
     "date": "Nov 19, 2026",
@@ -96,21 +102,15 @@
     "tags": "apple-iie 6502 assembly retro-computing"
   },
   {
-    "title": "Bit by Bit - E9.1 - Assembly Lines ch. 6 - I/O Using the Monitor and Keyboard",
-    "url": "/posts/bit-by-bit-e9.1/",
-    "date": "Oct 20, 2025",
-    "tags": "apple-iie 6502 assembly retro-computing"
-  },
-  {
     "title": "Bit by Bit - E9.2 - Assembly Lines ch. 6 cont. - keys and strobing",
     "url": "/posts/bit-by-bit-e9.2/",
     "date": "Oct 20, 2025",
     "tags": "apple-iie 6502 assembly retro-computing"
   },
   {
-    "title": "Bit by Bit - E5 - Escape Mode",
-    "url": "/posts/bit-by-bit-e5/",
-    "date": "Oct 18, 2025",
+    "title": "Bit by Bit - E9.1 - Assembly Lines ch. 6 - I/O Using the Monitor and Keyboard",
+    "url": "/posts/bit-by-bit-e9.1/",
+    "date": "Oct 20, 2025",
     "tags": "apple-iie 6502 assembly retro-computing"
   },
   {
@@ -128,6 +128,12 @@
   {
     "title": "Bit by Bit - E6 - Bits in Bits Out",
     "url": "/posts/bit-by-bit-e6/",
+    "date": "Oct 18, 2025",
+    "tags": "apple-iie 6502 assembly retro-computing"
+  },
+  {
+    "title": "Bit by Bit - E5 - Escape Mode",
+    "url": "/posts/bit-by-bit-e5/",
     "date": "Oct 18, 2025",
     "tags": "apple-iie 6502 assembly retro-computing"
   },
@@ -216,14 +222,14 @@
     "tags": "dec emulators retro-computing lisp"
   },
   {
-    "title": "Schemes, LISPs, and Lambda",
-    "url": "/posts/lisp-explorations/",
+    "title": "Rob Pike's LISP 1.5 in Go running on Debian 12",
+    "url": "/posts/pike-lisp-1.5-in-go/",
     "date": "Jul 24, 2023",
     "tags": "lisp"
   },
   {
-    "title": "Rob Pike's LISP 1.5 in Go running on Debian 12",
-    "url": "/posts/pike-lisp-1.5-in-go/",
+    "title": "Schemes, LISPs, and Lambda",
+    "url": "/posts/lisp-explorations/",
     "date": "Jul 24, 2023",
     "tags": "lisp"
   },
@@ -270,10 +276,10 @@
     "tags": "os mac programming"
   },
   {
-    "title": "Merging binary files in Fossil - to do or not to do?",
-    "url": "/posts/fossil-merging-binary-files/",
+    "title": "Site Update for Monday, January 23, 2023",
+    "url": "/posts/site-update/",
     "date": "Jan 23, 2023",
-    "tags": "version-control tools"
+    "tags": ""
   },
   {
     "title": "Enabling Mermaid in Jekyll without a Plugin",
@@ -282,10 +288,10 @@
     "tags": "tools"
   },
   {
-    "title": "Site Update for Monday, January 23, 2023",
-    "url": "/posts/site-update/",
+    "title": "Merging binary files in Fossil - to do or not to do?",
+    "url": "/posts/fossil-merging-binary-files/",
     "date": "Jan 23, 2023",
-    "tags": ""
+    "tags": "version-control tools"
   },
   {
     "title": "Installing and running DragonFly BSD 6.4",
@@ -318,16 +324,16 @@
     "tags": "os genode"
   },
   {
-    "title": "dircmp.py - a plan to improve and extend",
-    "url": "/posts/dircmp.py-improvements/",
-    "date": "Dec 15, 2022",
-    "tags": "programming tools"
-  },
-  {
     "title": "Warren Toomey Awarded 2022 USENIX Flame",
     "url": "/posts/usenix-flame-award-2022/",
     "date": "Dec 15, 2022",
     "tags": "unix"
+  },
+  {
+    "title": "dircmp.py - a plan to improve and extend",
+    "url": "/posts/dircmp.py-improvements/",
+    "date": "Dec 15, 2022",
+    "tags": "programming tools"
   },
   {
     "title": "Site Update for Thursday, December 8, 2022",
@@ -450,15 +456,21 @@
     "tags": "6502 kim-1 pal-1 retro-computing"
   },
   {
+    "title": "PAL-1 Getting Started",
+    "url": "/posts/pal-1-getting-started/",
+    "date": "Jun 7, 2022",
+    "tags": "6502 kim-1 pal-1 retro-computing"
+  },
+  {
     "title": "PAL-1 Resources A Curated List",
     "url": "/posts/pal-1-resources-a-curated-list/",
     "date": "Jun 7, 2022",
     "tags": "6502 kim-1 pal-1 retro-computing"
   },
   {
-    "title": "PAL-1 Getting Started",
-    "url": "/posts/pal-1-getting-started/",
-    "date": "Jun 7, 2022",
+    "title": "PAL-1 A KIM-1 replica",
+    "url": "/posts/pal-1-a-kim-1-replica/",
+    "date": "Jun 6, 2022",
     "tags": "6502 kim-1 pal-1 retro-computing"
   },
   {
@@ -466,12 +478,6 @@
     "url": "/posts/updated-lions-v6-source-w-appendices-and-helps-v1.4/",
     "date": "Jun 6, 2022",
     "tags": "unix research-unix v6"
-  },
-  {
-    "title": "PAL-1 A KIM-1 replica",
-    "url": "/posts/pal-1-a-kim-1-replica/",
-    "date": "Jun 6, 2022",
-    "tags": "6502 kim-1 pal-1 retro-computing"
   },
   {
     "title": "Tweaked version of Lions for Printing and Viewing",
@@ -564,8 +570,8 @@
     "tags": "bsd os"
   },
   {
-    "title": "freebsd 2020 ep 3 installing plasma on freebsd 12.1 on virtualbox 6.1",
-    "url": "/posts/freebsd-2020-ep-3-installing-plasma-on-freebsd-12.1-on-virtualbox-6.1/",
+    "title": "freebsd 2020 ep 1a freebsd 12.1 on virtualbox 6.1 the short version",
+    "url": "/posts/freebsd-2020-ep-1a-freebsd-12.1-on-virtualbox-6.1-the-short-version/",
     "date": "Aug 5, 2020",
     "tags": "bsd os"
   },
@@ -576,8 +582,8 @@
     "tags": "bsd os"
   },
   {
-    "title": "freebsd 2020 ep 1a freebsd 12.1 on virtualbox 6.1 the short version",
-    "url": "/posts/freebsd-2020-ep-1a-freebsd-12.1-on-virtualbox-6.1-the-short-version/",
+    "title": "freebsd 2020 ep 3 installing plasma on freebsd 12.1 on virtualbox 6.1",
+    "url": "/posts/freebsd-2020-ep-3-installing-plasma-on-freebsd-12.1-on-virtualbox-6.1/",
     "date": "Aug 5, 2020",
     "tags": "bsd os"
   },
@@ -606,16 +612,16 @@
     "tags": "unix"
   },
   {
-    "title": "Using a Mac's xterm as a remote Tektronics display for a FreeBSD 12.1 Server",
-    "url": "/posts/using-a-macs-xterm-as-a-remote-tektronics-display-for-freebsd-12.1-server/",
-    "date": "Jul 21, 2020",
-    "tags": "bsd retro-computing mac"
-  },
-  {
     "title": "Turn off that pesky Visual Mode mouse integration in VIM",
     "url": "/posts/turn-off-that-pesky-visual-mode-mouse-integration-in-vim/",
     "date": "Jul 21, 2020",
     "tags": "unix tools"
+  },
+  {
+    "title": "Using a Mac's xterm as a remote Tektronics display for a FreeBSD 12.1 Server",
+    "url": "/posts/using-a-macs-xterm-as-a-remote-tektronics-display-for-freebsd-12.1-server/",
+    "date": "Jul 21, 2020",
+    "tags": "bsd retro-computing mac"
   },
   {
     "title": "Setting up XDM on FreeBSD 12.1",

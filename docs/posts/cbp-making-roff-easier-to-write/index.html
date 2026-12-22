@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6K8M1G32XP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6K8M1G32XP');
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBP — Making roff Easier to Write - decuser's blog</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="alternate"
+      type="application/rss+xml"
+      title="DECUSER RSS Feed"
+      href="/feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <a class="site-title" href="/">decuser's blog</a>
+      <nav class="site-nav">
+        <a href="/">home</a>
+        <a href="/all/">all</a>
+        <a href="/about/">about</a>
+        <a href="/research/">research</a>
+	<a href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-content">
+    <div class="wrapper">
+      <div class="banner">
+        <img src="/assets/img/banner.png" alt="decuser's blog">
+      </div>
+      <div class="container">
+        <div class="content">
+          
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">CBP — Making roff Easier to Write</h1>
+    <p class="post-meta">Dec 22, 2026
+      <a href="/tags/unix/" class="tag">unix</a> <a href="/tags/linux/" class="tag">linux</a> <a href="/tags/roff/" class="tag">roff</a> <a href="/tags/groff/" class="tag">groff</a> <a href="/tags/go/" class="tag">go</a> <a href="/tags/cbp/" class="tag">cbp</a> 
+    </p>
+  </header>
+  <div class="post-content"><p>GNU roff is a remarkably capable tool for producing technical
+documentation. With the ms macros and tbl, it takes surprisingly
+little markup to produce beautifully typeset PDFs.</p>
+<p>One thing that isn't quite so straightforward is incorporating
+literal text and code into a manuscript. Something as simple as
+including a shell script can turn into an exercise in escaping
+characters and managing fonts.</p>
+<p>I wanted the convenience of Markdown's literal text notation
+without giving up the capabilities of roff. The result is CBP
+(Code Block Preprocessor), a small UNIX filter written in Go.</p>
+<h3>Literal text and code</h3>
+<p>Initially, I borrowed Markdown's triple-backtick convention for
+code blocks. It turned out to be a nightmare to debug. I eventually
+abandoned it in favor of something more natural to roff:</p>
+<ul>
+<li>Single backticks delimit inline literal text.</li>
+<li><code>.Cs</code> and <code>.Ce</code> delimit literal code blocks.</li>
+</ul>
+<p>Consider this excerpt from my guide to setting up UNIX Sixth
+Edition, in which the reader compiles two tape conversion utilities:</p>
+<pre><code class="language-roff">.Cs
+$ cd v6enb
+$ cc -std=gnu89 -Wno-implicit-function-declaration -Wno-implicit-int \
+  -Wno-builtin-declaration-mismatch enblock.c -o enblock
+$ cc -std=gnu89 -Wno-implicit-function-declaration -Wno-implicit-int \
+  deblock.c -o deblock
+.Ce
+</code></pre>
+<p>Without CBP, explicitly preserving the literal ASCII characters
+in typeset output might look something like this:</p>
+<pre><code class="language-roff">.LD
+.ft CB
+$ cd v6enb
+$ cc \N'45'std=gnu89 \N'45'Wno\N'45'implicit\N'45'function\N'45'declaration \N'45'Wno\N'45'implicit\N'45'int \e
+  \N'45'Wno\N'45'builtin\N'45'declaration\N'45'mismatch enblock.c \N'45'o enblock
+$ cc \N'45'std=gnu89 \N'45'Wno\N'45'implicit\N'45'function\N'45'declaration \N'45'Wno\N'45'implicit\N'45'int \e
+  deblock.c \N'45'o deblock
+.ft P
+.DE
+</code></pre>
+<p>The problem should be apparent. Maintaining a manuscript
+containing this sort of markup is tedious and error-prone.
+With CBP, the commands in the manuscript look exactly like
+the commands entered at the terminal.</p>
+<p>CBP handles this translation automatically. Here is a small
+excerpt from its <code>src/main.go</code>:</p>
+<pre><code class="language-go">var literal = strings.NewReplacer(
+    `\`, `\e`,
+    &quot;'&quot;, `\[aq]`,
+    &quot;`&quot;, `\[ga]`,
+    &quot;-&quot;, `\N'45'`,
+)
+</code></pre>
+<h3>Configuration</h3>
+<p>CBP also handles font selection, point sizes, whitespace preservation,
+and wrapping long code lines.</p>
+<p>CBP has built-in defaults and reads a personal configuration file
+from <code>~/.config/cbp/cbp.conf</code> if one exists. An additional configuration
+file can be specified using the <code>-c</code> option to override these settings
+for a particular document or project.</p>
+<p>Here is my personal <code>~/.config/cbp/cbp.conf</code>, which I used to generate
+the PDF:</p>
+<pre><code class="language-ini"># CBP defaults. Point-size offsets are relative to the surrounding text.
+inline.font = CB
+inline.size-offset = -1
+inline.terminal-font = B
+
+block.font = CB
+block.size-offset = -1
+block.terminal-font = B
+block.wrap = true
+# Continuation indent is measured in code-character widths.
+block.continuation-indent = 2
+</code></pre>
+<p>In this configuration, inline literals and code blocks are
+typeset in Courier Bold, one point smaller than the surrounding
+text. Terminal output uses bold. Long lines in code blocks wrap
+with a two-character continuation indent.</p>
+<p>The configuration file concerns itself only with the presentation
+of literal text and code. Page layout, margins, body typography,
+and pagination remain the responsibility of roff.</p>
+<h3>A real-world example</h3>
+<p>Rather than contrive a small demonstration, I used CBP to typeset
+my existing guide, <em>Setting Up UNIX Sixth Edition: An OpenSIMH
+Laboratory for Reading Lions</em>.</p>
+<p>I've included three files so you can examine the manuscript, see
+the finished product, and reproduce the results yourself:</p>
+<ul>
+<li>
+<p><a href="/assets/files/cbp/settingupv6.ms">settingupv6.ms</a> —
+The roff manuscript, illustrating how CBP's notation fits
+naturally into a substantial technical document.</p>
+</li>
+<li>
+<p><a href="/assets/files/cbp/settingupv6.pdf">settingupv6.pdf</a> —
+The finished PDF, demonstrating the quality of the typesetting,
+including inline literal text, code blocks, and line wrapping.</p>
+</li>
+<li>
+<p><a href="/assets/files/cbp/cbp.conf">cbp.conf</a> —
+A copy of my personal configuration file, shown above,
+used to generate the PDF.</p>
+</li>
+</ul>
+<p>With this configuration installed, producing the PDF is simply:</p>
+<pre><code class="language-sh">cbp &lt; settingupv6.ms | groff -t -ms -Tpdf &gt; settingupv6.pdf
+</code></pre>
+<h3>Availability</h3>
+<p>The CBP repository is
+hosted on <a href="https://github.com/decuser/cbp">GitHub</a>.</p>
+<p>CBP uses only the Go standard library, builds into a standalone
+executable, and follows the UNIX tradition of reading from
+standard input and writing to standard output.</p>
+<p>There is an enormous corpus of existing roff documentation,
+and the tools for producing it have matured over decades.
+I didn't want another document language. I just wanted to make
+roff easier to write.</p>
+<p><em>post added 2026-12-22 13:00:00 -0600</em></p>
+</div>
+</article>
+
+        </div>
+        <aside>
+	  <h3>tags</h3>
+	  <a href="/tags/6502/">6502 (21)</a>, <a href="/tags/aiki/">aiki (5)</a>, <a href="/tags/apple-iie/">apple-iie (11)</a>, <a href="/tags/assembly/">assembly (13)</a>, <a href="/tags/bsd/">bsd (18)</a>, <a href="/tags/cbp/">cbp (1)</a>, <a href="/tags/dec/">dec (12)</a>, <a href="/tags/electronics/">electronics (4)</a>, <a href="/tags/emulators/">emulators (16)</a>, <a href="/tags/genode/">genode (3)</a>, <a href="/tags/go/">go (1)</a>, <a href="/tags/groff/">groff (1)</a>, <a href="/tags/kim-1/">kim-1 (8)</a>, <a href="/tags/linux/">linux (9)</a>, <a href="/tags/lisp/">lisp (7)</a>, <a href="/tags/m100/">m100 (3)</a>, <a href="/tags/mac/">mac (4)</a>, <a href="/tags/math/">math (6)</a>, <a href="/tags/os/">os (32)</a>, <a href="/tags/pal-1/">pal-1 (7)</a>, <a href="/tags/pdp-11/">pdp-11 (11)</a>, <a href="/tags/programming/">programming (21)</a>, <a href="/tags/research/">research (1)</a>, <a href="/tags/research-unix/">research-unix (23)</a>, <a href="/tags/retro-computing/">retro-computing (26)</a>, <a href="/tags/roff/">roff (1)</a>, <a href="/tags/rt-11/">rt-11 (3)</a>, <a href="/tags/tools/">tools (14)</a>, <a href="/tags/unix/">unix (29)</a>, <a href="/tags/v6/">v6 (11)</a>, <a href="/tags/v7/">v7 (12)</a>, <a href="/tags/version-control/">version-control (3)</a>
+	</aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrapper">
+      decuser | will.senn@gmail.com
+    </div>
+  </footer>
+  <script src="/assets/js/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</body>
+</html>
