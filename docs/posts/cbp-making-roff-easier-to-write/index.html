@@ -76,15 +76,15 @@ $ cc -std=gnu89 -Wno-implicit-function-declaration -Wno-implicit-int \
   deblock.c -o deblock
 .Ce
 </code></pre>
-<p>Without CBP, explicitly preserving the literal ASCII characters
-in typeset output might look something like this:</p>
+<p>Without CBP, preserving command-line hyphens and literal backslashes
+in typeset output requires escaping them explicitly:</p>
 <pre><code class="language-roff">.LD
 .ft CB
 $ cd v6enb
-$ cc \N'45'std=gnu89 \N'45'Wno\N'45'implicit\N'45'function\N'45'declaration \N'45'Wno\N'45'implicit\N'45'int \e
-  \N'45'Wno\N'45'builtin\N'45'declaration\N'45'mismatch enblock.c \N'45'o enblock
-$ cc \N'45'std=gnu89 \N'45'Wno\N'45'implicit\N'45'function\N'45'declaration \N'45'Wno\N'45'implicit\N'45'int \e
-  deblock.c \N'45'o deblock
+$ cc \-std=gnu89 \-Wno\-implicit\-function\-declaration \-Wno\-implicit\-int \e
+  \-Wno\-builtin\-declaration\-mismatch enblock.c \-o enblock
+$ cc \-std=gnu89 \-Wno\-implicit\-function\-declaration \-Wno\-implicit\-int \e
+  deblock.c \-o deblock
 .ft P
 .DE
 </code></pre>
